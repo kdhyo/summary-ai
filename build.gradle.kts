@@ -26,7 +26,32 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+
+    // Spring AI (Ollama model)
     implementation("org.springframework.ai:spring-ai-starter-model-ollama")
+
+    // Exposed + SQLite
+    implementation("org.jetbrains.exposed:exposed-core:0.61.0")
+    implementation("org.jetbrains.exposed:exposed-dao:0.61.0")
+    implementation("org.jetbrains.exposed:exposed-jdbc:0.61.0")
+    implementation("org.jetbrains.exposed:exposed-java-time:0.61.0")
+    implementation("org.jetbrains.exposed:exposed-spring-boot-starter:0.61.0")
+    implementation("org.jetbrains.exposed:spring-transaction:0.61.0")
+    implementation("org.xerial:sqlite-jdbc:3.49.1.0")
+
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+
+    // RSS/HTML
+    implementation("com.rometools:rome:2.1.0")
+    implementation("org.jsoup:jsoup:1.17.2")
+
+    // Reactor Netty (WebClient 커넥터 조정용)
+    implementation("io.projectreactor.netty:reactor-netty:1.1.20")
+
+    // Resilience (옵션)
+    implementation("io.github.resilience4j:resilience4j-spring-boot3:2.2.0")
+
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

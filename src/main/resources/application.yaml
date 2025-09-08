@@ -1,6 +1,12 @@
 spring:
   application:
     name: summary-ai
+  datasource:
+    url: jdbc:sqlite:file:rss.db
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+      pool-name: rss-hikari
   ai:
     ollama:
       init:
@@ -17,3 +23,8 @@ spring:
 #        options:
 #          model: exaone3.5:2.4b
 
+logging:
+  level:
+    root: info
+    org.springframework.web: warn
+    org.jetbrains.exposed: warn
