@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: summary-ai
+  ai:
+    ollama:
+      init:
+        pull-model-strategy: always
+        timeout: 60s
+        max-retries: 1
+      chat:
+        options:
+          model: exaone3.5:2.4b
+      embedding:
+        options:
+          model: none
+#      embedding:
+#        options:
+#          model: exaone3.5:2.4b
+
