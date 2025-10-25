@@ -20,13 +20,16 @@ repositories {
     mavenCentral()
 }
 
-extra["springAiVersion"] = "1.0.1"
+extra["springAiVersion"] = "1.0.2"
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+
+    implementation("io.github.oshai:kotlin-logging:6.0.3")
 
     // Spring AI (Ollama model)
     implementation("org.springframework.ai:spring-ai-starter-model-ollama")
@@ -46,11 +49,9 @@ dependencies {
     implementation("com.rometools:rome:2.1.0")
     implementation("org.jsoup:jsoup:1.17.2")
 
-    // Reactor Netty (WebClient 커넥터 조정용)
-    implementation("io.projectreactor.netty:reactor-netty:1.1.20")
-
-    // Resilience (옵션)
-    implementation("io.github.resilience4j:resilience4j-spring-boot3:2.2.0")
+//    implementation("org.springframework.ai:spring-ai-qdrant-store")
+    implementation("org.springframework.ai:spring-ai-starter-vector-store-qdrant")
+    implementation("org.springframework.ai:spring-ai-advisors-vector-store")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")

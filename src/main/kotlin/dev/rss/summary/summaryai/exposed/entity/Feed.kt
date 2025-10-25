@@ -8,7 +8,7 @@ import org.jetbrains.exposed.dao.id.EntityID
 class Feed(id: EntityID<Long>) : BaseLongEntity(id, FeedTable) {
     companion object : BaseLongEntityClass<Feed>(FeedTable)
 
-    val url by FeedTable.url
+    val url by FeedTable.siteUrl
     val rssUrl by FeedTable.rssUrl
     val siteMapUrl by FeedTable.siteMapUrl
     val title by FeedTable.title

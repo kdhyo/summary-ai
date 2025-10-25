@@ -8,13 +8,14 @@ import org.jetbrains.exposed.dao.id.EntityID
 class FeedItem(id: EntityID<Long>) : BaseLongEntity(id, FeedItemTable) {
     companion object : BaseLongEntityClass<FeedItem>(FeedItemTable)
 
+    val feed by FeedItemTable.feed
     val guid by FeedItemTable.guid
-    val title by FeedItemTable.title
     val link by FeedItemTable.link
+    val title by FeedItemTable.title
     val summary by FeedItemTable.summary
     val content by FeedItemTable.content
     val author by FeedItemTable.author
-    val contentHtml by FeedItemTable.contentHtml
 
-    val publishedAt by FeedItemTable.publishedAt
+    val published by FeedItemTable.published
+    val isVectorized by FeedItemTable.isVectorized
 }

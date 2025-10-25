@@ -2,7 +2,7 @@ spring:
   application:
     name: summary-ai
   datasource:
-    url: jdbc:sqlite:file:rss.db
+    url: jdbc:sqlite:/Users/hyo/workspaces/projects/rss-ai/rss-ingestor/prisma/prisma/dev.db
     driver-class-name: org.sqlite.JDBC
     hikari:
       maximum-pool-size: 4
@@ -18,13 +18,19 @@ spring:
           model: exaone3.5:2.4b
       embedding:
         options:
-          model: none
-#      embedding:
-#        options:
-#          model: exaone3.5:2.4b
+          model: bge-m3:latest
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        use-tls: false
+        collection-name: rss-articles
+        initialize-schema: true
+      embeddingDimensions: 1248
 
 logging:
   level:
     root: info
     org.springframework.web: warn
-    org.jetbrains.exposed: warn
+    org.jetbrains.exposed: debug
+    Exposed: debug

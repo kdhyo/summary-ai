@@ -1,4 +1,4 @@
-package dev.rss.summary.summaryai
+package dev.rss.summary.summaryai.repository
 
 import dev.rss.summary.summaryai.exposed.entity.Feed
 import dev.rss.summary.summaryai.exposed.table.FeedTable
@@ -13,17 +13,17 @@ class FeedRepository {
 
     @Transactional
     fun upsertByRssOrUrl(feedDTO: FeedDTO): FeedDTO {
-        val feed = Feed.find { FeedTable.url eq feedDTO.url }.singleOrNull()
+        val feed = Feed.find { FeedTable.siteUrl eq feedDTO.url }.singleOrNull()
 
         if (feed != null) {
             // update
             val update = FeedTable.update({ FeedTable.id eq feed.id }) {
-                it[url] = feedDTO.url
-                it[rssUrl] = feedDTO.rssUrl
-                it[siteMapUrl] = feedDTO.siteMapUrl
-                it[title] = feedDTO.title
-                it[category] = feedDTO.category
-                it[language] = feedDTO.language
+                it[siteUrl] = feedDTO.url
+                it[rssUrl] = feedDTO.rssUrl!!
+                it[siteMapUrl] = feedDTO.siteMapUrl!!
+                it[title] = feedDTO.title!!
+                it[category] = feedDTO.category!!
+                it[language] = feedDTO.language!!
                 it[active] = feedDTO.active
             }
             return Feed.findById(feed.id)!!.toModel()
@@ -31,12 +31,12 @@ class FeedRepository {
 
         // insert
         val id = FeedTable.insertAndGetId {
-            it[url] = feedDTO.url
-            it[rssUrl] = feedDTO.rssUrl
-            it[siteMapUrl] = feedDTO.siteMapUrl
-            it[title] = feedDTO.title
-            it[category] = feedDTO.category
-            it[language] = feedDTO.language
+            it[siteUrl] = feedDTO.url
+            it[rssUrl] = feedDTO.rssUrl!!
+            it[siteMapUrl] = feedDTO.siteMapUrl!!
+            it[title] = feedDTO.title!!
+            it[category] = feedDTO.category!!
+            it[language] = feedDTO.language!!
             it[active] = feedDTO.active
         }
 
